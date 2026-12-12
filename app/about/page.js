@@ -206,7 +206,6 @@ export default function AboutPage() {
             <Link href="/work/new-directions">New Directions · Strategic planning →</Link>
             <a href="https://odvn.org">Ohio Domestic Violence Network ↗</a>
             <a href="https://a11yofstark.org">Stark A11y ↗</a>
-            <a href="https://colinjones2028.com">Colin Jones for President ↗</a>
           </div>
         </section>
       </main>
