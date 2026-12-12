@@ -78,10 +78,12 @@ export default function AboutPage() {
         <section className="folio leaf profile">
           <div>
             <h1>Leah Buzek</h1>
-            <p>I live in Ohio. I play pool, and I have a fairly broad definition of public service.</p>
-            <p>It includes the person who writes you a parking ticket. It also includes the whistleblower who risks a career to tell you what their employer is doing. I wrote a paper trying to explain how I got both of them under the heading of love.</p>
+            <p>I’m Leah Buzek. I live in Ohio, play a fair amount of pool, and have a habit of turning inconvenient questions into research projects.</p>
+            <p>I’m interested in how people, institutions, and systems relate to one another, particularly when the systems we’ve built to help people become part of the problem. That curiosity has taken me through family peer support, domestic violence advocacy, nonprofit development, public policy, and moral philosophy. I find the intersections between these disciplines considerably more interesting than their boundaries.</p>
+            <p>I’m the founder and executive director of <a href="https://incubrighter.org/">IncuBrighter</a>, a nonprofit dedicated to developing practical responses to complex social problems. I also work with the Ohio Domestic Violence Network, where I previously served as an AmeriCorps VISTA, and am pursuing my Master of Public Service at the Clinton School of Public Service.</p>
+            <p>My independent research explores caregiver trauma, institutional responsibility, power, and the ethics of human interdependence. Much of my work begins with examining whose experiences are missing from the way we understand a problem, and what might change if we accounted for them.</p>
+            <p>I have a rather expansive understanding of public service. I believe love can manifest through dissent, accountability, intellectual rigor, and the painstaking work of building institutions worthy of the people who depend on them.</p>
             <Link className="inklink" href="/work/love-as-service">Read about Love as Service →</Link>
-            <p>I worked in family peer support before I joined AmeriCorps. These days I split my time between <a href="https://incubrighter.org/">IncuBrighter</a>, the Ohio Domestic Violence Network and graduate work at the Clinton School of Public Service.</p>
           </div>
           <Image className="portrait" src="/images/LeahBuzek.png" width={1541} height={2048} priority sizes="(max-width: 760px) 64vw, 390px" alt="Leah Buzek wearing glasses and a black hat outdoors" />
         </section>
