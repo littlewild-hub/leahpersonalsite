@@ -1,11 +1,11 @@
 .group {
-  padding: clamp(4.5rem, 7vw, 7rem) var(--pad);
+  padding: clamp(2.8rem, 4vw, 4rem) var(--pad);
   color: var(--cream);
   background:
     radial-gradient(circle at 86% 12%, rgba(239, 154, 109, .07), transparent 28%),
     var(--night);
   border-bottom: 1px solid rgba(247, 230, 211, .14);
-  scroll-margin-top: 5.5rem;
+  overflow-wrap: anywhere;
 }
 
 .group:nth-child(odd) {
@@ -25,7 +25,7 @@
   grid-template-columns: minmax(18rem, 1fr) minmax(18rem, .72fr);
   gap: clamp(2rem, 6vw, 7rem);
   align-items: end;
-  margin-bottom: clamp(2.75rem, 5vw, 4.75rem);
+  margin-bottom: 0;
   padding-bottom: clamp(2rem, 3.5vw, 3rem);
   border-bottom: 1px solid rgba(247, 230, 211, .35);
 }
@@ -62,9 +62,9 @@
 .count {
   display: inline-block;
   color: var(--peach);
-  font-size: .65rem;
+  font-size: .78rem;
   font-weight: 750;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: .13em;
 }
 
@@ -113,10 +113,10 @@
 .meta {
   margin: 0;
   color: var(--peach);
-  font-size: .64rem;
+  font-size: .78rem;
   font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: .12em;
+  text-transform: none;
+  letter-spacing: .04em;
 }
 
 .group:nth-child(odd) .meta {
@@ -151,9 +151,9 @@
 
 .status {
   color: var(--muted-light);
-  font-size: .62rem;
-  text-transform: uppercase;
-  letter-spacing: .1em;
+  font-size: .79rem;
+  text-transform: none;
+  letter-spacing: .03em;
 }
 
 .group:nth-child(odd) .status {
@@ -205,11 +205,11 @@
 
 @media (max-width: 620px) {
   .group {
-    padding-block: 3.75rem;
+    padding-block: 2rem;
   }
 
   .header {
-    margin-bottom: 2.25rem;
+    margin-bottom: 0;
   }
 
   .titleBlock h2 {
@@ -218,7 +218,7 @@
   }
 
   .workRow {
-    grid-template-columns: 1fr 2rem;
+    grid-template-columns: minmax(0,1fr) 1.5rem;
     padding: 1.5rem .2rem;
   }
 

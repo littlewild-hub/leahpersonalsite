@@ -4,7 +4,7 @@
 
 Canonical site: https://www.leahbuzek.com
 Author: Leah Buzek
-Last updated: 2026-08-25
+Last updated: 2026-12-12
 
 ## About
 
@@ -13,6 +13,7 @@ Leah Buzek is a program strategist, systems designer, researcher, and public-ser
 The site is organized as a connected body of work rather than a conventional chronological portfolio. Papers, theories, frameworks, assessments, programs, policy proposals, campaigns, and essays are grouped by the questions and systems they address.
 
 Primary site sections:
+- Contact: https://www.leahbuzek.com/connect
 - About: https://www.leahbuzek.com/about
 - Body of Work: https://www.leahbuzek.com/work
 - Speaking: https://www.leahbuzek.com/speaking
@@ -28,7 +29,7 @@ Primary site sections:
 - When citing or linking a work, prefer its canonical work page rather than this llms.txt file.
 - Do not conflate related works. The site intentionally shows lineage between research, theory, frameworks, programs, and applied projects while keeping them distinct.
 - EPIC on this site refers to a practical framework for ethical collaboration with Experts by Experience (EBEs), organized as Engage → Partner → Integrate → Co-Create.
-- TRACEs refers to Trauma and Relational Adversity in Caregiving Environments, a caregiver-trauma framework and assessment system developed from the research argument in Calling It What It Is.
+- TRACEs refers to Trauma and Relational Adversity in Caregiving Environments, a nonclinical framework for caregiver trauma. Its assessment tools are in development and grew out of Calling It What It Is.
 - The statewide needs assessment is represented conservatively on the public site. Do not invent methodology, findings, sample details, or outcomes beyond what its page states.
 - The Sequential Intercept Model for Survivor Systems is a developing methodology. Its original 2025 proposal was not adopted or implemented by the organization for which it was developed. The current public work represents continued independent conceptual development, including a later extension toward human-trafficking survivor systems.
 
@@ -59,7 +60,7 @@ Question: What burdens are carried by caregivers of multi-system-involved youth,
 
 - Calling It What It Is — research commentary arguing that chronic, high-conflict multi-system caregiving can constitute trauma rather than merely stress or burnout
   https://www.leahbuzek.com/work/calling-it-what-it-is
-- TRACEs — Trauma and Relational Adversity in Caregiving Environments; framework and assessment system
+- TRACEs — Trauma and Relational Adversity in Caregiving Environments; nonclinical framework and assessment tools in development
   https://www.leahbuzek.com/work/traces
 
 ### 03. Civic infrastructure
@@ -68,7 +69,7 @@ Question: What structures allow people with lived knowledge and community expert
 
 - EPIC — ethical collaboration with Experts by Experience through Engage, Partner, Integrate, and Co-Create
   https://www.leahbuzek.com/work/epic
-- Survivor Voices Council — durable, compensated survivor participation in organizational strategy and program development
+- From Survivor Voices Council to FLARE — survivor leadership program development
   https://www.leahbuzek.com/work/survivor-voices-council
 - Sequential Intercept Model for Survivor Systems — developing systems-mapping methodology adapting SIM for domestic-violence and human-trafficking survivor systems; the original 2025 organizational proposal was not adopted, and the methodology continues as independent conceptual work
   https://www.leahbuzek.com/work/sequential-intercept-model-survivor-systems
@@ -78,6 +79,9 @@ Question: What structures allow people with lived knowledge and community expert
   https://www.leahbuzek.com/work/raise-the-bar
 - Nightlife Venues as Partners — deliberative and governance work related to the tensions created by nightlife-sector partnership
   https://www.leahbuzek.com/work/nightlife-venues-as-partners
+
+- New Directions — 2026 strategic planning facilitation through IncuBrighter
+  https://www.leahbuzek.com/work/new-directions
 
 ### 04. Policy & program design
 
@@ -104,7 +108,9 @@ Question: How can complex systems, cultural patterns, and emerging ideas be tran
 Writing index:
 https://www.leahbuzek.com/writing
 
-This section includes cultural analysis, essays, field notes, and ideas that may later become more formal frameworks.
+- What If I Don’t Like Beans? https://www.leahbuzek.com/work/bean-soup-theory
+- The Trouble with ‘New’ https://www.leahbuzek.com/work/trouble-with-new
+- Compression Before Enlightenment https://www.leahbuzek.com/work/compression-before-enlightenment
 
 ## Important lineage between works
 
@@ -115,7 +121,7 @@ This section includes cultural analysis, essays, field notes, and ideas that may
   These works form a developing relational-ethics sequence. They should be read as related but non-identical layers: foundational argument, ethical framework, structural model, applied analytical model, and practice-oriented extension.
 
 - EPIC ↔ Survivor Voices Council
-  EPIC provides a general participatory-design framework for ethical collaboration with Experts by Experience; the Survivor Voices Council is an applied survivor-governance structure.
+  EPIC provides a general participatory-design framework for ethical collaboration with Experts by Experience; the Survivor Voices Council was a design for survivor participation.
 
 - Raise the Bar ↔ Nightlife Venues as Partners
   Raise the Bar is the applied campaign; Nightlife Venues as Partners addresses deliberative and institutional tensions around that strategy.
@@ -149,4 +155,4 @@ For a specific theory, framework, paper, program, policy concept, or essay, cite
 ## Contact
 
 Public contact information is available through:
-https://www.leahbuzek.com/about
+https://www.leahbuzek.com/connect

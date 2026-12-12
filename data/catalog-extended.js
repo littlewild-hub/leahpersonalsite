@@ -1,3 +1,4 @@
+import { readingNotes } from './reading-notes';
 import { constellations as baseConstellations, works as baseWorks } from './catalog';
 
 const survivorSystemsSim = {
@@ -73,11 +74,32 @@ const survivorSystemsSim = {
   ],
 };
 
-export const constellations = baseConstellations;
+const questions = {
+  'relational-ethics': 'What do we owe one another, and what does power have to do with it?',
+  'caregiver-trauma': 'What happens to the person carrying out the plan?',
+  'civic-infrastructure': 'Who gets to decide what an organization does? Who gets asked to make it happen?',
+  'policy-program-design': 'Five policy ideas I drafted in 2024. These are proposals, not programs accepting applications.',
+  'public-writing': 'On grant applications, social media and the pressure that builds before a change.',
+};
 
-export const works = baseWorks.flatMap((work) =>
-  work.slug === 'statewide-needs-assessment' ? [work, survivorSystemsSim] : [work]
-);
+const newDirections = {
+  slug: 'new-directions', title: 'New Directions',
+  subtitle: 'Five-year strategic planning in Knox County, Ohio',
+  constellation: 'civic-infrastructure', kind: 'Facilitation case study',
+  status: 'Completed', year: '2026', tags: ['strategic planning', 'Ohio', 'facilitation'],
+  related: ['incubrighter', 'epic', 'statewide-needs-assessment'],
+};
+
+export const constellations = baseConstellations.map(item => ({ ...item, short: questions[item.id] }));
+
+export const works = baseWorks.flatMap(work => {
+  if (work.slug === 'statewide-needs-assessment') return [work, survivorSystemsSim];
+  if (work.slug === 'incubrighter') return [{ ...work, related: ['new-directions', ...work.related] }, newDirections];
+  return [work];
+}).map(work => {
+  const note = readingNotes[work.slug];
+  return { ...work, ...note, summary: note.opening, proposition: note.paragraphs[0] };
+});
 
 export function getWork(slug) {
   return works.find((work) => work.slug === slug);

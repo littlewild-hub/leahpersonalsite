@@ -9,6 +9,7 @@ import './hero-sizing.css';
 import './about.css';
 import './about-refinements.css';
 import './design-refresh.css';
+import './folio.css';
 
 const displayFont = Cormorant_Garamond({
   subsets: ['latin'],
@@ -33,7 +34,7 @@ export const metadata = {
     template: '%s',
   },
   description:
-    "Leah Buzek's growing body of work in relational ethics, caregiver trauma, civic infrastructure, policy design, and public writing.",
+    "Leah Buzek is an Ohio program strategist and founder of IncuBrighter. Explore her research on caregiving, public service projects, essays and talks.",
   authors: [{ name: 'Leah Buzek', url: siteUrl }],
   creator: 'Leah Buzek',
   publisher: 'Leah Buzek',
@@ -69,7 +70,7 @@ export const metadata = {
   openGraph: {
     title: 'Leah Buzek — for the love of our neighbors',
     description:
-      'A living body of work in public systems, care, civic infrastructure, research, and practical problem-solving.',
+      'Leah Buzek is an Ohio program strategist and founder of IncuBrighter. Explore her research on caregiving, public service projects, essays and talks.',
     type: 'website',
     url: siteUrl,
     siteName: 'Leah Buzek — Public Portfolio',
@@ -79,7 +80,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Leah Buzek — for the love of our neighbors',
     description:
-      'A living body of work in public systems, care, civic infrastructure, research, and practical problem-solving.',
+      'Leah Buzek is an Ohio program strategist and founder of IncuBrighter. Explore her research on caregiving, public service projects, essays and talks.',
     images: [twitterImage],
   },
 };
@@ -100,7 +101,7 @@ const structuredData = {
       url: siteUrl,
       jobTitle: 'Program strategist and systems designer',
       description:
-        'Program strategist, systems designer, researcher, and public-service practitioner working across public systems, relational ethics, caregiver trauma, civic infrastructure, participatory design, policy, and institutional design.',
+        'Leah Buzek is an Ohio program strategist and founder of IncuBrighter. Explore her research on caregiving, public service projects, essays and talks.',
       knowsAbout: [
         'Relational ethics',
         'Caregiver trauma',
@@ -123,7 +124,7 @@ const structuredData = {
       url: siteUrl,
       name: 'Leah Buzek — Public Portfolio',
       description:
-        'A connected public body of work in relational ethics, caregiver trauma, civic infrastructure, policy design, and public writing.',
+        'Leah Buzek is an Ohio program strategist and founder of IncuBrighter. Explore her research on caregiving, public service projects, essays and talks.',
       author: { '@id': `${siteUrl}/#person` },
       publisher: { '@id': `${siteUrl}/#person` },
       inLanguage: 'en-US',
@@ -133,8 +134,8 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${displayFont.variable} ${sansFont.variable}`}>
+    <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`}>
+      <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <script
           type="application/ld+json"

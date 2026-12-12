@@ -1,6 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ConstellationGraphic, SiteFooter, SiteHeader } from '../../components/SiteChrome';
-import { ArrowRightIcon, ArrowUpRightIcon } from '../../components/Icons';
+import { SiteFooter, SiteHeader } from '../../components/SiteChrome';
+import { ArrowUpRightIcon } from '../../components/Icons';
 import { socialImage } from '../../lib/site-metadata';
 
 export const metadata = {
@@ -20,25 +21,29 @@ export const metadata = {
 
 const experience = [
   {
-    period: 'Dec 2024–present',
-    organization: 'Ohio Domestic Violence Network · AmeriCorps',
+    period: 'Dec 2026–present', organization: 'Ohio Domestic Violence Network',
+    role: 'Independent contractor',
+    description: 'After my AmeriCorps term, I stayed on to support ODVN’s member programs, including work on resources for shelter staff.',
+  },
+  {
+    period: '2025–present', organization: 'IncuBrighter',
+    role: 'Founder',
+    description: 'I started IncuBrighter to give projects like TRACEs a place to develop. I also work with nonprofit teams on the practical choices behind their strategic plans.',
+  },
+  {
+    period: 'Dec 2024–Dec 2026', organization: 'Ohio Domestic Violence Network · AmeriCorps',
     role: 'VISTA, Survivor Engagement & Program Coordination',
-    description:
-      'Leads survivor-centered program development at the statewide level. The work includes the Survivor Voices Council, a statewide domestic-violence and substance-use needs assessment, professional curricula, technical assistance, operational systems, partner engagement, and strategic planning.',
+    description: 'I worked on survivor leadership, coordinated a statewide needs assessment on domestic violence and substance use services, and helped run Raise the Bar. My work also included staff training and annual planning.',
   },
   {
-    period: '2023–present',
-    organization: 'Independent practice',
-    role: 'Researcher & Framework Developer',
-    description:
-      'Develops original frameworks, assessments, policy proposals, and public writing at the intersection of relational ethics, caregiver trauma, systems design, and civic capacity. This work includes TRACEs, Continuity Ethics, Relational Ontometry, and the Reciprocal Perception and Care Model.',
-  },
-  {
-    period: 'Dec 2023–Sept 2024',
-    organization: 'Child & Adolescent Behavioral Health',
+    period: 'Dec 2023–Sept 2024', organization: 'Child & Adolescent Behavioral Health',
     role: 'Family Peer Supporter',
-    description:
-      'Worked with families navigating mental health, juvenile justice, child-serving systems, and multi-system involvement. Collaborated with multidisciplinary teams, co-managed three United Way-funded Triple P expansion programs, and co-authored a successful Family Success Network grant application.',
+    description: 'I worked alongside families involved with mental health and juvenile justice services, co-managed three United Way-funded Triple P expansion programs and co-wrote a successful Family Success Network grant application.',
+  },
+  {
+    period: '2023–present', organization: 'Independent work',
+    role: 'Research and writing',
+    description: 'My writing ranges from the ethics of care to Ohio housing policy. I’m particularly interested in what happens to caregivers when several agencies are involved with one child.',
   },
 ];
 
@@ -70,44 +75,20 @@ export default function AboutPage() {
     <>
       <SiteHeader />
       <main className="about-page" id="main-content">
-        <section className="about-hero">
-          <div className="about-hero__copy">
-            <h1>I build where <em>care</em> meets structure.</h1>
-            <p className="about-hero__lede">
-              I am a program strategist and systems designer working across public service,
-              survivor-centered practice, family systems, research, and civic infrastructure.
-              I translate complex ideas into usable structures—and ambiguous work into something
-              people can actually implement.
-            </p>
-            <div className="about-hero__actions">
-              <Link className="button button--peach" href="/work">
-                Explore the body of work <ArrowRightIcon />
-              </Link>
-              <a className="text-link" href="mailto:LeahGBuzek@gmail.com">
-                Contact me <ArrowUpRightIcon />
-              </a>
-            </div>
+        <section className="folio leaf profile">
+          <div>
+            <h1>Leah Buzek</h1>
+            <p>I live in Ohio. I play pool, and I have a fairly broad definition of public service.</p>
+            <p>It includes the person who writes you a parking ticket. It also includes the whistleblower who risks a career to tell you what their employer is doing. I wrote a paper trying to explain how I got both of them under the heading of love.</p>
+            <Link className="inklink" href="/work/love-as-service">Read about Love as Service →</Link>
+            <p>I worked in family peer support before I joined AmeriCorps. These days I split my time between <a href="https://incubrighter.org/">IncuBrighter</a>, the Ohio Domestic Violence Network and graduate work at the Clinton School of Public Service.</p>
           </div>
-
-          <div className="about-hero__field" aria-hidden="true">
-            <ConstellationGraphic compact />
-            <span className="about-field-label about-field-label--care">care</span>
-            <span className="about-field-label about-field-label--research">research</span>
-            <span className="about-field-label about-field-label--systems">systems</span>
-            <span className="about-field-label about-field-label--public">public life</span>
-          </div>
-
-          <div className="about-hero__facts" aria-label="Practice at a glance">
-            <article><strong>150</strong><span>documented independent trainings</span></article>
-            <article><strong>Statewide</strong><span>program, research, and partner coordination</span></article>
-            <article><strong>2023–present</strong><span>independent framework development</span></article>
-          </div>
+          <Image className="portrait" src="/images/LeahBuzek.png" width={1541} height={2048} priority sizes="(max-width: 760px) 64vw, 390px" alt="Leah Buzek wearing glasses and a black hat outdoors" />
         </section>
-
         <section className="about-experience">
           <header className="about-section-heading about-section-heading--dark">
-            <h2>Work built in the field.</h2>
-            <p>Experience spanning direct family support, statewide program development, research, training, and operational design.</p>
+            <h2>Experience</h2>
+            <p><Link href="/work">Browse my projects and papers →</Link></p>
           </header>
           <div className="about-timeline">
             {experience.map((item) => (
@@ -126,8 +107,8 @@ export default function AboutPage() {
 
         <section className="about-formation">
           <header className="about-formal-header">
-            <h2>Structured learning.<br /><em>Applied immediately.</em></h2>
-            <p>Degree study, leadership development, and formal practice credentials that support the work.</p>
+            <h2>Education and training</h2>
+            <p>My graduate research focuses on families raising young people involved with multiple public systems.</p>
           </header>
 
           <div className="about-formal-grid">
@@ -139,7 +120,7 @@ export default function AboutPage() {
                 <p>University of Arkansas · Clinton School of Public Service</p>
               </article>
               <article>
-                <span>Completed</span>
+                <span>2026</span>
                 <h3>Bachelor of Specialized Studies</h3>
                 <p>Ohio University · Applied Social Studies</p>
               </article>
@@ -169,7 +150,7 @@ export default function AboutPage() {
               <h3 className="about-column-title">Credentials</h3>
               {credentials.map((credential) => (
                 <article key={credential.title}>
-                  <span>Practice foundation</span>
+                  <span>Training</span>
                   <h3>{credential.title}</h3>
                   <p>{credential.detail}</p>
                 </article>
@@ -179,16 +160,8 @@ export default function AboutPage() {
         </section>
 
         <section className="about-learning">
-          <header className="about-learning__intro">
-            <div>
-              <h2>The study underneath the work.</h2>
-            </div>
-            <div>
-              <p className="about-learning__number">150</p>
-              <p>documented trainings in the current archive</p>
-            </div>
-          </header>
-
+          <details className="learning-record">
+            <summary>Professional development · 150 trainings</summary>
           <div className="about-learning__intensives">
             <div className="about-topic-panel">
               <h3 className="about-subsection-title">Training distribution</h3>
@@ -224,6 +197,16 @@ export default function AboutPage() {
                 ))}
               </div>
             </div>
+          </div>
+          </details>
+        </section>
+        <section className="leaf folio split" id="organizations">
+          <div><h2>Organizations I’ve worked with</h2><Link className="inklink" href="/connect">Get in touch →</Link></div>
+          <div className="contents">
+            <Link href="/work/new-directions">New Directions · Strategic planning →</Link>
+            <a href="https://odvn.org">Ohio Domestic Violence Network ↗</a>
+            <a href="https://a11yofstark.org">Stark A11y ↗</a>
+            <a href="https://colinjones2028.com">Colin Jones for President ↗</a>
           </div>
         </section>
       </main>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ConstellationGraphic, SiteFooter, SiteHeader } from '../../components/SiteChrome';
+import { SiteFooter, SiteHeader } from '../../components/SiteChrome';
 import { ArrowUpRightIcon } from '../../components/Icons';
 import { constellations, getWorksByConstellation } from '../../data/catalog-extended';
 import { socialImage } from '../../lib/site-metadata';
@@ -23,16 +23,12 @@ export default function WorkIndex() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <section className="archive-hero">
-          <div>
-            <h1>An actual <em>body of work.</em></h1>
-            <p className="archive-hero__lede">
-              Papers, frameworks, programs, policy proposals, and essays are organized by the questions they share.
-            </p>
-          </div>
-          <ConstellationGraphic compact ambient />
-        </section>
-
+        <header className="leaf folio indexhead">
+          <h1>Body of work</h1>
+          <nav aria-label="Jump to a topic" className="jump">
+            {constellations.map(item => <a key={item.id} href={'#'+item.id}>{item.name}</a>)}
+          </nav>
+        </header>
         <div className="constellation-index">
           {constellations.map((constellation) => {
             const items = getWorksByConstellation(constellation.id);
@@ -45,7 +41,7 @@ export default function WorkIndex() {
                     </div>
                     <div className={styles.context}>
                       <p>{constellation.short}</p>
-                      <span className={styles.count}>{items.length} {items.length === 1 ? 'work' : 'works'} in this constellation</span>
+                      <span className={styles.count}>{items.length} {items.length === 1 ? 'work' : 'works'}</span>
                     </div>
                   </header>
 

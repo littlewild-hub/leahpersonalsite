@@ -7,7 +7,7 @@ import styles from './connect.module.css';
 
 const inquiryTypes = [
   ['speaking', 'Speaking invitation'],
-  ['project', 'Institutional or project problem'],
+  ['project', 'Project inquiry'],
   ['research', 'Research or practice collaboration'],
   ['role', 'Role or long-term engagement'],
   ['other', 'Something else'],
@@ -63,7 +63,7 @@ export default function InquiryForm() {
       });
 
       const result = await response.json();
-      if (!response.ok || result.success === false) {
+      if (!response.ok || String(result.success) !== 'true') {
         throw new Error(result.message || 'Unable to send inquiry.');
       }
 
@@ -79,9 +79,9 @@ export default function InquiryForm() {
   if (status === 'success') {
     return (
       <div className={styles.success} role="status">
-        <p className={styles.kicker}>Message sent</p>
-        <h2>Thank you. I have it.</h2>
-        <p>Your note was submitted through the site. I’ll have the context that brought you here along with your message.</p>
+        <p className="eyebrow">Message sent</p>
+        <h2>Thanks for writing.</h2>
+        <p>Your message was sent.</p>
         <button type="button" onClick={() => setStatus('idle')}>Send another note</button>
       </div>
     );
@@ -114,21 +114,21 @@ export default function InquiryForm() {
 
       <label>
         <span>What are you working on?</span>
-        <textarea name="message" rows="8" required placeholder="A few sentences is enough. Tell me what you’re dealing with, what brought you here, and what kind of conversation might be useful." />
+        <textarea name="message" rows="8" required placeholder="A few sentences are plenty. Please leave out confidential case details." />
       </label>
 
       <div className={styles.honey} aria-hidden="true">
         <label>Leave this empty<input name="_honey" type="text" tabIndex="-1" autoComplete="off" /></label>
       </div>
 
-      {context.from ? <p className={styles.sourceNote}>You arrived here from: <strong>{context.from}</strong></p> : null}
+      {context.from ? <p className={styles.sourceNote}>Regarding <strong>{context.from.split('/').pop().replaceAll('-', ' ') || 'Homepage'}</strong></p> : null}
       {error ? <p className={styles.formError} role="alert">{error}</p> : null}
 
       <div className={styles.formActions}>
         <button type="submit" disabled={status === 'submitting'}>
           {status === 'submitting' ? 'Sending…' : 'Send inquiry'}
         </button>
-        <p>No email app required. Your note is submitted directly from this page.</p>
+        <p>This form sends your message via FormSubmit.</p>
       </div>
     </form>
   );

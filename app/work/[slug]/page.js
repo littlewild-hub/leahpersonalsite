@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteFooter, SiteHeader } from '../../../components/SiteChrome';
-import { ArrowRightIcon, ArrowUpRightIcon } from '../../../components/Icons';
+
 import { getConstellation, getWork, works } from '../../../data/catalog-extended';
 import { socialImage, twitterImage } from '../../../lib/site-metadata';
-import styles from './work-detail.module.css';
+
 
 const siteUrl = 'https://www.leahbuzek.com';
 
@@ -97,110 +97,60 @@ export default async function WorkPage({ params }) {
     ],
   };
 
-  return (
-    <>
-      <SiteHeader />
-      <main className="work-page" id="main-content">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-        <section className="work-masthead">
-          <div className="work-masthead__breadcrumb" aria-label="Breadcrumb">
-            <Link href="/work">Body of work</Link>
-            <span aria-hidden="true"><ArrowRightIcon className={styles.breadcrumbIcon} /></span>
-            <Link href={`/work#${constellation.id}`}>{constellation.name}</Link>
-          </div>
-          <div className="work-masthead__grid">
-            <div>
-              <h1>{work.title}</h1>
-              <p className="work-subtitle">{work.subtitle}</p>
-              <p className="work-meta-line">{work.kind} · {work.year}</p>
+  const policy = work.constellation === 'policy-program-design';
+  const isEssay = ['public-writing', 'relational-ethics'].includes(work.constellation);
+  const sections = ['epic','sequential-intercept-model-survivor-systems','raise-the-bar'].includes(slug) ? work.sections : [];
+  const from = encodeURIComponent('/work/' + slug);
+
+  return <>
+    <SiteHeader />
+    <main id="main-content" className="folio">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
+      <article className={isEssay ? 'essay' : 'project'}>
+        <header className="leaf mast">
+          <nav className="trail" aria-label="Breadcrumb">
+            <Link href="/work">Body of work</Link> / <Link href={'/work#'+constellation.id}>{constellation.name}</Link>
+          </nav>
+          <h1>{work.title}</h1>
+          <p>{work.subtitle}</p>
+          <p className="rubric">{work.kind} · {work.year} · {work.status}</p>
+        </header>
+        <div className="paper">
+          <div className={isEssay ? 'leaf prose' : 'leaf report'}>
+            <div><p className="lead">{work.opening}</p>
+              {work.externalUrl && <a className="inklink" href={work.externalUrl}>Read the essay on Substack ↗</a>}
+              {policy && <p className="fine">Proposed policy · No applications are available here.</p>}
             </div>
-            <dl className="work-facts">
-              <div><dt>Status</dt><dd>{work.status}</dd></div>
-              <div><dt>Body of work</dt><dd>{constellation.name}</dd></div>
-              <div><dt>Public format</dt><dd>{work.publicFormat || 'Authored synopsis'}</dd></div>
-            </dl>
-          </div>
-        </section>
-
-        <div className={styles.readingFlow}>
-          <section className={styles.proposition}>
-            <div className={styles.propositionInner}>
-              <p className="section-label">Central proposition</p>
-              <blockquote>{work.proposition}</blockquote>
-              {work.externalUrl ? (
-                <a className="text-link text-link--dark" href={work.externalUrl} target="_blank" rel="noreferrer">
-                  Read on the original platform <ArrowUpRightIcon />
-                </a>
-              ) : null}
+            <div className="reading">
+              {work.paragraphs.map(p => <p key={p}>{p}</p>)}
+              {isEssay && !work.externalUrl && slug !== 'love-as-service' && work.contributions?.length > 0 &&
+                <details><summary>{slug === 'bean-soup-theory' ? 'Inside the analysis' : 'Notes on the argument'}</summary>
+                  <ul>{work.contributions.map(item => <li key={item}>{item}</li>)}</ul>
+                </details>}
+              {work.study && <section id="study"><h2>My graduate research</h2><p>{work.study}</p></section>}
+              {policy && <details><summary>Proposed provisions</summary>
+                <ul>{work.contributions.map(text => <li key={text}>{text}</li>)}</ul>
+              </details>}
+              {sections?.map(s => <details key={s.label}><summary>{s.label}</summary>
+                {s.intro && <p>{s.intro}</p>}
+                <ul>{s.items.map(item => <li key={item}>{item}</li>)}</ul>
+              </details>)}
+              {slug === 'traces' && <details><summary>Using TRACEs in a conversation</summary>
+                <p>The short form uses yes, no and not applicable responses. It’s designed for a 10–15 minute check-in. A longer conversation can help identify where someone wants support or a referral. A facilitator can listen and help with that next step without acting as a therapist.</p>
+                <Link href="/speaking">Talks and past presentations</Link>
+              </details>}
+              {['incubrighter','new-directions','traces'].includes(slug) &&
+                <a className="inklink" href="https://incubrighter.org/">Visit IncuBrighter ↗</a>}
+              {!work.externalUrl && <Link className="inklink" href={'/connect?from='+from+(work.study || slug === 'traces' ? '&type=research' : '&type=other')}>Ask me about this {isEssay ? 'paper' : 'project'} →</Link>}
             </div>
-          </section>
-
-          <article className={styles.article}>
-            <section className={styles.section}>
-              <p className="section-label">Synopsis</p>
-              <p className={styles.synopsisLead}>{work.summary}</p>
-            </section>
-
-            <section className={styles.section}>
-              <p className="section-label">The problem it responds to</p>
-              <p className={styles.bodyCopy}>{work.problem}</p>
-            </section>
-
-            <section className={styles.section}>
-              <p className="section-label">What the work contributes</p>
-              <ul className="contribution-list">
-                {work.contributions.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </section>
-
-            {(work.sections || []).map((section) => (
-              <section className={styles.section} key={section.label}>
-                <p className="section-label">{section.label}</p>
-                {section.intro ? <p className={styles.sectionIntro}>{section.intro}</p> : null}
-                {section.items?.length ? (
-                  <ul className="development-list">
-                    {section.items.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
-                ) : null}
-              </section>
-            ))}
-
-            <section className={styles.section}>
-              <p className="section-label">Development</p>
-              <ul className="development-list">
-                {work.development.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </section>
-
-            <section className={styles.section}>
-              <p className="section-label">Keywords</p>
-              <div className="tag-list">
-                {work.tags.map((tag) => <span key={tag}>{tag}</span>)}
-              </div>
-            </section>
-          </article>
+          </div>
         </div>
-
-        {related.length ? (
-          <section className="related-works" aria-labelledby="related-works-heading">
-            <h2 className="related-heading" id="related-works-heading">Connected works</h2>
-            <div className="related-grid">
-              {related.map((item) => (
-                <Link href={`/work/${item.slug}`} key={item.slug}>
-                  <span>{item.kind}</span>
-                  <h3 className={styles.relatedTitle}>{item.title}</h3>
-                  <p>{item.subtitle}</p>
-                  <b className={styles.relatedArrow} aria-hidden="true"><ArrowUpRightIcon /></b>
-                </Link>
-              ))}
-            </div>
-          </section>
-        ) : null}
-      </main>
-      <SiteFooter />
-    </>
-  );
+      </article>
+      {related.length > 0 && <section className="leaf split related">
+        <h2>Related work</h2>
+        <div className="contents">{related.map(w => <Link href={'/work/'+w.slug} key={w.slug}>{w.title}<span aria-hidden="true">→</span></Link>)}</div>
+      </section>}
+    </main>
+    <SiteFooter />
+  </>;
 }

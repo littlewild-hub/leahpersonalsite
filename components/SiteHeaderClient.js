@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { CloseIcon, MenuIcon } from './Icons';
 
@@ -17,6 +17,7 @@ function isCurrent(pathname, href) {
 }
 
 export function SiteHeaderClient({ tone = 'night' }) {
+  const toggle = useRef(null);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -37,7 +38,7 @@ export function SiteHeaderClient({ tone = 'night' }) {
     if (!open) return undefined;
 
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); }
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -51,6 +52,7 @@ export function SiteHeaderClient({ tone = 'night' }) {
       </Link>
 
       <button
+        ref={toggle}
         className="site-nav-toggle"
         type="button"
         aria-expanded={open}
@@ -71,12 +73,14 @@ export function SiteHeaderClient({ tone = 'night' }) {
           <Link
             href={link.href}
             key={link.href}
+            onClick={() => setOpen(false)}
             aria-current={isCurrent(pathname, link.href) ? 'page' : undefined}
           >
             {link.label}
           </Link>
         ))}
         <Link
+          onClick={() => setOpen(false)}
           className="site-nav-contact"
           href="/connect"
           aria-current={isCurrent(pathname, '/connect') ? 'page' : undefined}

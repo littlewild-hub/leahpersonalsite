@@ -7,6 +7,7 @@ This compatibility endpoint is provided for crawlers that request /llm.txt rathe
 Leah Buzek is a program strategist, systems designer, researcher, and public-service practitioner working across public systems, relational ethics, caregiver trauma, civic infrastructure, participatory design, policy, and institutional design.
 
 Primary site sections:
+- Contact: https://www.leahbuzek.com/connect
 - About: https://www.leahbuzek.com/about
 - Body of Work: https://www.leahbuzek.com/work
 - Speaking: https://www.leahbuzek.com/speaking

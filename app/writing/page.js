@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SiteFooter, SiteHeader } from '../../components/SiteChrome';
 import { ArrowUpRightIcon } from '../../components/Icons';
-import { works } from '../../data/catalog';
+import { works } from '../../data/catalog-extended';
 import { getExternalWriting, SOURCES } from '../../lib/external-writing';
 import { socialImage } from '../../lib/site-metadata';
 
@@ -22,24 +22,24 @@ export const revalidate = 3600;
 
 function formatDate(value) {
   if (!value) return '';
-  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(value));
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }).format(new Date(value));
 }
 
 export default async function WritingPage() {
-  const external = await getExternalWriting();
+  const external = (await getExternalWriting()).filter(post => !post.url.includes('/p/we-didnt-drop-out-of-civic-life-you'));
   const internal = works.filter((work) => work.constellation === 'public-writing');
 
   return (
     <>
       <SiteHeader />
       <main id="main-content">
-        <section className="writing-hero">
-          <h1>Ideas in public, <em>before and after</em> they become frameworks.</h1>
-          <p>
-            Medium and Substack hold the more immediate layer of the work: cultural analysis, public argument, field notes, and ideas still under pressure. This archive links outward while preserving their place in the larger body of work.
-          </p>
-        </section>
-
+        <header className="leaf folio essay-pick">
+          <p className="rubric">Selected essay · March 2026</p>
+          <h1>We Didn’t Drop Out of Civic Life. You Priced Us Out.</h1>
+          <p>Where can you spend an afternoon with other people without having to buy something?</p>
+          <a className="inklink" href="https://coordinatesmayvary.substack.com/p/we-didnt-drop-out-of-civic-life-you">Read on Substack ↗</a>
+          <Link className="inklink" href="/work/bean-soup-theory">What If I Don’t Like Beans? →</Link>
+        </header>
         <section className="platform-strip" aria-label="Publishing platforms">
           {SOURCES.map((source) => (
             <a href={source.profile} target="_blank" rel="noreferrer" key={source.platform}>
@@ -53,9 +53,8 @@ export default async function WritingPage() {
           <section className="external-writing">
             <header className="section-title-row">
               <div>
-                <h2>Recent publishing</h2>
+                <h2>More writing</h2>
               </div>
-              <p>Feed content updates automatically. Full articles remain on Medium or Substack.</p>
             </header>
             <div className="external-grid">
               {external.map((post) => (
@@ -77,9 +76,9 @@ export default async function WritingPage() {
         <section className="writing-in-corpus">
           <header className="section-title-row section-title-row--light">
             <div>
-              <h2>Essays with context.</h2>
+              <h2>Notes on three essays</h2>
             </div>
-            <p>These pages explain the argument and connect each essay to the wider corpus.</p>
+
           </header>
           <div className="writing-corpus-list">
             {internal.map((work) => (
