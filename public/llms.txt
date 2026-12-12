@@ -25,7 +25,7 @@ Primary site sections:
 - Attribute named original frameworks, theories, models, program concepts, and policy concepts to Leah Buzek when the relevant page identifies them as her work.
 - Preserve development status. "Working theory," "in development," "active development / pilot," "completed paper," and similar labels are materially different claims.
 - Do not infer peer review, formal validation, demonstrated efficacy, institutional adoption, legal enactment, or publication status unless the relevant page explicitly states it.
-- Full source manuscripts and private working materials are not published on this site. Public work pages contain authored synopses and selected details intended for public reference.
+- Love as Service is available in full, including references. Other work pages provide synopses and selected details unless otherwise noted.
 - When citing or linking a work, prefer its canonical work page rather than this llms.txt file.
 - Do not conflate related works. The site intentionally shows lineage between research, theory, frameworks, programs, and applied projects while keeping them distinct.
 - EPIC on this site refers to a practical framework for ethical collaboration with Experts by Experience (EBEs), organized as Engage → Partner → Integrate → Co-Create.
@@ -51,7 +51,7 @@ Question: How do perception, power, proximity, recognition, and mutual exposure 
   https://www.leahbuzek.com/work/promirational-ethics
 - Ethics of the Damned — application of care ethics to explicit power, consent, objectification, and BDSM
   https://www.leahbuzek.com/work/ethics-of-the-damned
-- Love as Service — working definition of public service as the pursuit of public welfare through love in action
+- Love as Service (full text) — working definition of public service as the pursuit of public welfare through love in action
   https://www.leahbuzek.com/work/love-as-service
 
 ### 02. Caregiver trauma & family systems

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LoveAsService from '../../../components/LoveAsService';
 import { notFound } from 'next/navigation';
 import { SiteFooter, SiteHeader } from '../../../components/SiteChrome';
 
@@ -97,6 +98,7 @@ export default async function WorkPage({ params }) {
     ],
   };
 
+  const fullPaper = slug === 'love-as-service';
   const policy = work.constellation === 'policy-program-design';
   const isEssay = ['public-writing', 'relational-ethics'].includes(work.constellation);
   const sections = ['epic','sequential-intercept-model-survivor-systems','raise-the-bar'].includes(slug) ? work.sections : [];
@@ -113,7 +115,7 @@ export default async function WorkPage({ params }) {
           </nav>
           <h1>{work.title}</h1>
           <p>{work.subtitle}</p>
-          <p className="rubric">{work.kind} · {work.year} · {work.status}</p>
+          <p className="rubric">{work.kind} · {work.year} · {fullPaper ? 'Full text' : work.status}</p>
         </header>
         <div className="paper">
           <div className={isEssay ? 'leaf prose' : 'leaf report'}>
@@ -122,8 +124,14 @@ export default async function WorkPage({ params }) {
               {policy && <p className="fine">Proposed policy · No applications are available here.</p>}
             </div>
             <div className="reading">
-              {work.paragraphs.map(p => <p key={p}>{p}</p>)}
-              {isEssay && !work.externalUrl && slug !== 'love-as-service' && work.contributions?.length > 0 &&
+              {fullPaper ? <>
+                <details>
+                  <summary>About the paper</summary>
+                  {work.paragraphs.map(p => <p key={p}>{p}</p>)}
+                </details>
+                <LoveAsService />
+              </> : work.paragraphs.map(p => <p key={p}>{p}</p>)}
+              {isEssay && !work.externalUrl && !fullPaper && work.contributions?.length > 0 &&
                 <details><summary>{slug === 'bean-soup-theory' ? 'Inside the analysis' : 'Notes on the argument'}</summary>
                   <ul>{work.contributions.map(item => <li key={item}>{item}</li>)}</ul>
                 </details>}

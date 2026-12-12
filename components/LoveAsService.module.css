@@ -1,0 +1,58 @@
+.paper {
+  margin: 1rem 0 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ink);
+}
+.paper header .author {
+  margin-bottom: .45rem;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+.paper header .course {
+  font: 500 1rem/1.6 var(--sans);
+}
+.paper nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.6rem;
+  padding-block: .4rem;
+  border-block: 1px solid var(--line-dark);
+}
+.paper nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--copper);
+  font: 700 .96rem/1.5 var(--sans);
+}
+.paper section h2 {
+  margin: clamp(2.5rem, 6vw, 4rem) 0 1.4rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+.paper section .subtitle {
+  font-style: italic;
+  margin-top: -.35rem;
+}
+.paper blockquote {
+  margin: 2rem 0;
+  padding-left: clamp(1rem, 3vw, 2rem);
+  border-left: 3px solid var(--copper);
+  text-wrap: wrap;
+  letter-spacing: normal;
+}
+.paper blockquote p {
+  font-size: clamp(1.3rem, 1.8vw, 1.5rem);
+}
+.paper ul {
+  padding: 0;
+  list-style: none;
+}
+.paper ul li {
+  margin-bottom: 1.2rem;
+  padding-left: 1.5rem;
+  text-indent: -1.5rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.paper ul a { color: var(--copper); text-underline-offset: .15em; }
